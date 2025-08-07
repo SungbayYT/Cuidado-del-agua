@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AguaCuidado - Portal del Cuidado del Agua</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #0984e3;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #74b9ff, #0984e3);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transform: perspective(1000px) rotateX(0deg);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(116, 185, 255, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            background: linear-gradient(145deg, #f8f9ff, #e3f2fd);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #0984e3;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #74b9ff, #0984e3);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .news-item {
+            background: linear-gradient(145deg, #fff5f5, #ffe8e8);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #e74c3c;
+            transition: all 0.3s ease;
+        }
+
+        .news-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.2);
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .question {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .question.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .question h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+        }
+
+        .quiz-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: none;
+            text-align: center;
+        }
+
+        .results.show {
+            display: block;
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">💧 AguaCuidado</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#estadisticas">Estadísticas</a></li>
+                <li><a href="#noticias">Noticias</a></li>
+                <li><a href="#consejos">Consejos</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="container">
+                <h1>🌍 Cuidemos el Agua Juntos</h1>
+                <p>El agua es vida. Cada gota cuenta para nuestro futuro y el del planeta.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <section id="estadisticas" class="section">
+                <h2>📊 Estadísticas Alarmantes</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">2.2B</span>
+                        <p>personas sin acceso a agua potable segura</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">3.5B</span>
+                        <p>personas sin servicios adecuados de saneamiento</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">50%</span>
+                        <p>de la población mundial vivirá en zonas con escasez de agua en 2025</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">1M</span>
+                        <p>de muertes anuales por diarrea relacionada con agua contaminada</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">52%</span>
+                        <p>experimentará severa escasez de agua hacia 2050</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">273K</span>
+                        <p>niños menores de 5 años mueren anualmente por falta de agua limpia</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="noticias" class="section">
+                <h2>📰 Noticias Actuales</h2>
+                <div class="news-item">
+                    <h3>🚨 Crisis Mundial del Agua en 2025</h3>
+                    <p>La UNESCO advierte que <strong>2200 millones de personas aún no tienen acceso a agua potable segura</strong>. La distribución desigual del agua y el cambio climático agravan la situación, amenazando la paz mundial.</p>
+                    <small>Fuente: UNESCO - Marzo 2025</small>
+                </div>
+                
+                <div class="news-item">
+                    <h3>🌡️ Impacto del Cambio Climático</h3>
+                    <p>Según informes recientes, <strong>las sequías se duplicarán para 2050</strong>. La población urbana que sufre escasez de agua pasará de 930 millones en 2016 a 1.700-2.400 millones en 2050.</p>
+                    <small>Fuente: ONU-Habitat - 2025</small>
+                </div>
+                
+                <div class="news-item">
+                    <h3>🏥 Centros de Salud Sin Agua</h3>
+                    <p>En países de ingresos bajos y medios, <strong>el 38% de centros sanitarios carecen de fuentes de agua</strong>, el 19% no tiene saneamiento mejorado, y el 35% carece de agua y jabón para lavarse las manos.</p>
+                    <small>Fuente: OMS - 2025</small>
+                </div>
+            </section>
+
+            <section id="consejos" class="section">
+                <h2>💡 Consejos para Cuidar el Agua</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>🚿 En el Baño</h3>
+                        <ul>
+                            <li>Dúchate en lugar de bañarte (ahorra 100L por ducha)</li>
+                            <li>Cierra el grifo al cepillarte los dientes</li>
+                            <li>Instala cisternas de bajo consumo</li>
+                            <li>Repara las fugas inmediatamente</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🍽️ En la Cocina</h3>
+                        <ul>
+                            <li>Lava vegetales en recipientes, no bajo el grifo</li>
+                            <li>Reutiliza el agua de cocer alimentos para regar</li>
+                            <li>Usa el lavavajillas solo cuando esté lleno</li>
+                            <li>Recoge agua fría mientras esperas que salga caliente</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🌱 En el Jardín</h3>
+                        <ul>
+                            <li>Riega temprano en la mañana o al atardecer</li>
+                            <li>Usa plantas nativas que requieren menos agua</li>
+                            <li>Instala sistemas de riego por goteo</li>
+                            <li>Recoge agua de lluvia en contenedores</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🏠 En Casa</h3>
+                        <ul>
+                            <li>Instala grifos y duchas de bajo consumo</li>
+                            <li>Usa electrodomésticos eficientes en agua</li>
+                            <li>Detecta y repara fugas regularmente</li>
+                            <li>Bebe agua del grifo en lugar de embotellada</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🧽 Limpieza</h3>
+                        <ul>
+                            <li>Usa una cubeta para lavar el coche</li>
+                            <li>Barre en lugar de usar manguera</li>
+                            <li>Reutiliza agua de lavadora para limpieza</li>
+                            <li>Usa detergentes biodegradables</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🌍 Conciencia Ambiental</h3>
+                        <ul>
+                            <li>Educa a familiares sobre el cuidado del agua</li>
+                            <li>Evita contaminar fuentes de agua</li>
+                            <li>Participa en campañas de conservación</li>
+                            <li>Denuncia desperdicios de agua pública</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="quiz" class="section">
+                <h2>🧠 Quiz: ¿Cuánto Sabes sobre el Cuidado del Agua?</h2>
+                <div class="quiz-container">
+                    <div id="question-counter">
+                        <p>Pregunta <span id="current-question">1</span> de <span id="total-questions">5</span></p>
+                    </div>
+                    
+                    <div class="question active" data-question="1">
+                        <h3>¿Cuántos litros de agua puede ahorrar una ducha de 5 minutos comparado con un baño completo?</h3>
+                        <div class="options">
+                            <div class="option" data-answer="a">a) 20-30 litros</div>
+                            <div class="option" data-answer="b">b) 50-70 litros</div>
+                            <div class="option" data-answer="c">c) 80-100 litros</div>
+                            <div class="option" data-answer="d">d) 110-130 litros</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question="2">
+                        <h3>¿Qué porcentaje de la población mundial no tiene acceso a agua potable segura?</h3>
+                        <div class="options">
+                            <div class="option" data-answer="a">a) 15%</div>
+                            <div class="option" data-answer="b">b) 25%</div>
+                            <div class="option" data-answer="c">c) 29%</div>
+                            <div class="option" data-answer="d">d) 35%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question="3">
+                        <h3>¿Cuál es la mejor hora para regar las plantas y ahorrar agua?</h3>
+                        <div class="options">
+                            <div class="option" data-answer="a">a) Al mediodía cuando hay más sol</div>
+                            <div class="option" data-answer="b">b) Temprano en la mañana o al atardecer</div>
+                            <div class="option" data-answer="c">c) Durante la noche</div>
+                            <div class="option" data-answer="d">d) No importa la hora</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question="4">
+                        <h3>¿Cuánta agua puede gotear un grifo mal cerrado en un día?</h3>
+                        <div class="options">
+                            <div class="option" data-answer="a">a) 1-5 litros</div>
+                            <div class="option" data-answer="b">b) 10-15 litros</div>
+                            <div class="option" data-answer="c">c) 30-50 litros</div>
+                            <div class="option" data-answer="d">d) 60-80 litros</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question" data-question="5">
+                        <h3>¿Qué acción NO es recomendable para conservar agua?</h3>
+                        <div class="options">
+                            <div class="option" data-answer="a">a) Reutilizar agua de lluvia</div>
+                            <div class="option" data-answer="b">b) Lavar verduras bajo el chorro directo</div>
+                            <div class="option" data-answer="c">c) Usar plantas nativas en el jardín</div>
+                            <div class="option" data-answer="d">d) Instalar grifos de bajo consumo</div>
+                        </div>
+                    </div>
+                    
+                    <button class="quiz-btn" id="next-btn" onclick="nextQuestion()" disabled>Siguiente</button>
+                    <button class="quiz-btn" id="finish-btn" onclick="finishQuiz()" style="display: none;" disabled>Ver Resultados</button>
+                    
+                    <div class="results" id="results">
+                        <h3>🎉 ¡Quiz Completado!</h3>
+                        <div class="score" id="final-score">0/5</div>
+                        <p id="score-message"></p>
+                        <button class="quiz-btn" onclick="restartQuiz()">Reiniciar Quiz</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AguaCuidado - Juntos por un futuro sostenible 💧🌍</p>
+            <p>Cada gota cuenta. Cada acción importa.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentQuestionIndex = 1;
+        let score = 0;
+        let answers = [];
+        const correctAnswers = ['c', 'c', 'b', 'c', 'b'];
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Quiz functionality
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const questionDiv = this.closest('.question');
+                const questionNumber = parseInt(questionDiv.dataset.question);
+                
+                // Remove selected class from all options in this question
+                questionDiv.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Store the answer
+                answers[questionNumber - 1] = this.dataset.answer;
+                
+                // Enable the next/finish button
+                if (currentQuestionIndex === 5) {
+                    document.getElementById('finish-btn').disabled = false;
+                } else {
+                    document.getElementById('next-btn').disabled = false;
+                }
+            });
+        });
+
+        function nextQuestion() {
+            // Hide current question
+            document.querySelector(`.question[data-question="${currentQuestionIndex}"]`).classList.remove('active');
+            
+            // Show next question
+            currentQuestionIndex++;
+            document.querySelector(`.question[data-question="${currentQuestionIndex}"]`).classList.add('active');
+            
+            // Update counter
+            document.getElementById('current-question').textContent = currentQuestionIndex;
+            
+            // Update buttons
+            document.getElementById('next-btn').disabled = true;
+            
+            if (currentQuestionIndex === 5) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('finish-btn').style.display = 'inline-block';
+                if (answers[4]) {
+                    document.getElementById('finish-btn').disabled = false;
+                }
+            }
+        }
+
+        function finishQuiz() {
+            // Calculate score
+            score = 0;
+            for (let i = 0; i < correctAnswers.length; i++) {
+                if (answers[i] === correctAnswers[i]) {
+                    score++;
+                }
+            }
+            
+            // Hide questions and show results
+            document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('finish-btn').style.display = 'none';
+            document.getElementById('question-counter').style.display = 'none';
+            
+            // Show results
+            const results = document.getElementById('results');
+            const finalScore = document.getElementById('final-score');
+            const scoreMessage = document.getElementById('score-message');
+            
+            finalScore.textContent = `${score}/5`;
+            
+            let message = '';
+            if (score === 5) {
+                message = '🌟 ¡Excelente! Eres un verdadero experto en el cuidado del agua. ¡Sigue así!';
+            } else if (score >= 3) {
+                message = '👏 ¡Muy bien! Tienes buenos conocimientos sobre el cuidado del agua. Sigue aprendiendo.';
+            } else if (score >= 2) {
+                message = '📚 Bien, pero puedes mejorar. Te recomendamos leer más sobre conservación del agua.';
+            } else {
+                message = '💪 No te desanimes. Es hora de aprender más sobre el cuidado del agua. ¡Revisa nuestros consejos!';
+            }
+            
+            scoreMessage.textContent = message;
+            results.classList.add('show');
+        }
+
+        function restartQuiz() {
+            // Reset variables
+            currentQuestionIndex = 1;
+            score = 0;
+            answers = [];
+            
+            // Reset UI
+            document.querySelectorAll('.question').forEach((q, index) => {
+                q.style.display = index === 0 ? 'block' : 'none';
+                if (index === 0) q.classList.add('active');
+                else q.classList.remove('active');
+                
+                q.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            });
+            
+            document.getElementById('question-counter').style.display = 'block';
+            document.getElementById('current-question').textContent = '1';
+            document.getElementById('next-btn').style.display = 'inline-block';
+            document.getElementById('next-btn').disabled = true;
+            document.getElementById('finish-btn').style.display = 'none';
+            document.getElementById('results').classList.remove('show');
+        }
+
+        // Add floating animation to stats on scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = Math.random() * 0.5 + 's';
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .tip-card, .news-item').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
